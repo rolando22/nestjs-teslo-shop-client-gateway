@@ -3,6 +3,7 @@ import { ClientsModule, Transport } from '@nestjs/microservices';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 
 import { ProductsController } from './products.controller';
+import { ProductsService } from './products.service';
 import { PRODUCT_MICROSERVICE } from '@const/index';
 
 @Module({
@@ -24,6 +25,6 @@ import { PRODUCT_MICROSERVICE } from '@const/index';
     ]),
   ],
   controllers: [ProductsController],
-  providers: [],
+  providers: [ProductsService],
 })
 export class ProductsModule {}
