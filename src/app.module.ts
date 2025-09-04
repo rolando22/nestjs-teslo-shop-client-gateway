@@ -4,6 +4,7 @@ import { ConfigModule } from '@nestjs/config';
 import { ProductsModule } from '@products/products.module';
 import { envConfiguration } from '@config/app.config';
 import { envSchema } from '@config/env.schema';
+import { OrdersModule } from './orders/orders.module';
 
 @Module({
   imports: [
@@ -13,6 +14,7 @@ import { envSchema } from '@config/env.schema';
       isGlobal: true,
     }),
     ProductsModule,
+    OrdersModule,
   ],
   controllers: [],
   providers: [],
