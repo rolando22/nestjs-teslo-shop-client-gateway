@@ -30,11 +30,15 @@ export class OrdersService {
     }
   }
 
-  create(createOrderDto: CreateOrderDto) {
-    return this.ordersClient.send<{ message: string; data: Order }>(
-      { cmd: OrderMSCmd.CREATE },
-      createOrderDto,
-    );
+  async create(createOrderDto: CreateOrderDto) {
+    try {
+      const newOrder = await firstValueFrom<{ message: string; data: Order }>(
+        this.ordersClient.send({ cmd: OrderMSCmd.CREATE }, createOrderDto),
+      );
+      return newOrder;
+    } catch (error) {
+      throw new RpcException(error as string | object);
+    }
   }
 
   async changeStatus(id: string, updateOrderStatusDto: UpdateOrderStatusDto) {

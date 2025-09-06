@@ -4,4 +4,5 @@ export enum ProductMSCmd {
   CREATE = 'create_product',
   UPDATE = 'update_product',
   DELETE = 'delete_product',
+  VALIDATE_PRODUCTS = 'validate_products',
 }
