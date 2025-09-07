@@ -4,24 +4,22 @@ import { firstValueFrom } from 'rxjs';
 
 import { CreateProductDto, FilterProductDto, UpdateProductDto } from './dtos';
 import { ProductMSCmd } from './enums/product-microservice-cmd.enum';
-import { PRODUCT_MICROSERVICE } from '@const/index';
+import { NATS_SERVICE } from '@const/index';
 
 import type { Product } from './interfaces/product.interface';
 
 @Injectable()
 export class ProductsService {
-  constructor(
-    @Inject(PRODUCT_MICROSERVICE) private readonly productsClient: ClientProxy,
-  ) {}
+  constructor(@Inject(NATS_SERVICE) private readonly client: ClientProxy) {}
 
   findAll(filter: FilterProductDto) {
-    return this.productsClient.send({ cmd: ProductMSCmd.GET_ALL }, filter);
+    return this.client.send({ cmd: ProductMSCmd.GET_ALL }, filter);
   }
 
   async findOne(id: Product['id']) {
     try {
       const resp = await firstValueFrom<{ data: Product }>(
-        this.productsClient.send({ cmd: ProductMSCmd.GET_ONE }, { id }),
+        this.client.send({ cmd: ProductMSCmd.GET_ONE }, { id }),
       );
 
       return resp;
@@ -33,10 +31,7 @@ export class ProductsService {
   async create(createProductDto: CreateProductDto) {
     try {
       const resp = await firstValueFrom<{ data: Product; message: string }>(
-        this.productsClient.send(
-          { cmd: ProductMSCmd.CREATE },
-          createProductDto,
-        ),
+        this.client.send({ cmd: ProductMSCmd.CREATE }, createProductDto),
       );
 
       return resp;
@@ -48,7 +43,7 @@ export class ProductsService {
   async update(id: Product['id'], updateProductDto: UpdateProductDto) {
     try {
       const resp = await firstValueFrom<{ data: Product; message: string }>(
-        this.productsClient.send(
+        this.client.send(
           { cmd: ProductMSCmd.UPDATE },
           { id, ...updateProductDto },
         ),
@@ -63,7 +58,7 @@ export class ProductsService {
   async delete(id: Product['id']) {
     try {
       const resp = await firstValueFrom<{ data: Product; message: string }>(
-        this.productsClient.send({ cmd: ProductMSCmd.DELETE }, { id }),
+        this.client.send({ cmd: ProductMSCmd.DELETE }, { id }),
       );
 
       return resp;

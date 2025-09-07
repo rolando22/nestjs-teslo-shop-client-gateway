@@ -14,7 +14,9 @@
       "@common/*": ["src/common/*"],
       "@config/*": ["src/config/*"],
       "@const/*": ["src/const/*"],
-      "@products/*": ["src/products/*"]
+      "@orders/*": ["src/orders/*"],
+      "@products/*": ["src/products/*"],
+      "@transports/*": ["src/transports/*"]
     },
     "incremental": true,
     "skipLibCheck": true,

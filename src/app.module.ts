@@ -1,10 +1,11 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 
+import { OrdersModule } from '@orders/orders.module';
 import { ProductsModule } from '@products/products.module';
+import { NatsModule } from '@transports/nats/nats.module';
 import { envConfiguration } from '@config/app.config';
 import { envSchema } from '@config/env.schema';
-import { OrdersModule } from './orders/orders.module';
 
 @Module({
   imports: [
@@ -15,6 +16,7 @@ import { OrdersModule } from './orders/orders.module';
     }),
     ProductsModule,
     OrdersModule,
+    NatsModule,
   ],
   controllers: [],
   providers: [],
