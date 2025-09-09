@@ -12,8 +12,16 @@ import type { Order } from './interfaces/order.interfaces';
 export class OrdersService {
   constructor(@Inject(NATS_SERVICE) private readonly client: ClientProxy) {}
 
-  findAll(filter: FilterOrderDto) {
-    return this.client.send({ cmd: OrderMSCmd.FIND_ALL }, filter);
+  async findAll(filter: FilterOrderDto) {
+    try {
+      const respose = await firstValueFrom<{ data: Order[] }>(
+        this.client.send({ cmd: OrderMSCmd.FIND_ALL }, filter),
+      );
+
+      return respose;
+    } catch (error) {
+      throw new RpcException(error as string | object);
+    }
   }
 
   async findOne(id: string) {
